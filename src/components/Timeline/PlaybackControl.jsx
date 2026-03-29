@@ -1,8 +1,8 @@
-import { usePlayback } from "../hooks/usePlayback";
+import { usePlayback } from "../../hooks/usePlayback";
 import { useEffect, useRef } from "react";
-import Play from '../assets/play.png';
-import Pause from '../assets/pause.png';
-import { useVideo } from "../contexts/VideoContext";
+import Play from '../../assets/play.png';
+import Pause from '../../assets/pause.png';
+import { useVideo } from "../../contexts/VideoContext";
 
 const PlaybackControl = () => {
     const { isPlaying, currentTime, currentTimestamp, play, pause, seek } = usePlayback();

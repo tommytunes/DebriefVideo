@@ -1,4 +1,4 @@
-import { useVideo } from "../contexts/VideoContext";
+import { useVideo } from "../../contexts/VideoContext";
 
 const GroupSelection = ({groups, type, label}) => {
 

@@ -7,18 +7,24 @@ import {
     useMap,
     AdvancedMarkerAnchorPoint
 } from '@vis.gl/react-google-maps';
-import { findTelemetryData, findTelemetryRange, calculateBearing } from '../utils/FindTelemetryData';
-import { useVideo } from '../contexts/VideoContext';
+import { findTelemetryData, findTelemetryRange, calculateBearing } from '../../utils/FindTelemetryData';
+import { useVideo } from '../../contexts/VideoContext';
+import { EllipsisVertical } from 'lucide-react';
 
 
 const SailboatMarker = ({position, heading, mapHeading, name }) => (
     <AdvancedMarker position={position} anchorPoint={AdvancedMarkerAnchorPoint.CENTER}>
-        <div style={{ transform: `rotate(${heading - mapHeading}deg)`, transformOrigin: 'center' }}>
-            <p>{name}</p>
+        <div className='relative'>
+            <div className='absolute m-5'>
+                <p>{name}</p>
+            </div>
+            <div style={{ transform: `rotate(${heading - mapHeading}deg)`, transformOrigin: 'center' }}>
             <svg width="28" height="28" viewBox='0 0 28 28' fill='white'>
                 <path d="M14,3 L22,21 Q14,17 6,21 Z" strokeLinejoin="round" strokeLinecap="round" stroke="white" strokeWidth="1.5" />
             </svg>
         </div>
+        </div>
+        
     </AdvancedMarker>
 );
 
@@ -38,19 +44,19 @@ const BoatTrail = ({ path, color }) => {
      return null;
  };
 
-const RecenterButton = ({ center, heading }) => {
+const RecenterButton = ({ center }) => {
     const map = useMap();
     const handleRecenter = () => {
         if (!map) return;
         map.panTo(center);
-        map.setHeading(heading)
+        //map.setHeading(heading)
     };
     return (
         <button
             onClick={handleRecenter}
             style={{
                 position: 'absolute',
-                top: 10,
+                top: 75,
                 left: 10,
                 zIndex: 1,
                 padding: '6px 12px',
@@ -67,10 +73,44 @@ const RecenterButton = ({ center, heading }) => {
     );
 };
 
+const WindHeadingInput = () => {
+    const map = useMap();
+
+    const [windHeading, setWindHeading] = useState('');
+
+    const handleWindHeading = (e) => {
+        if (!map) return;
+        const newHeading = Number(e.target.value);
+        setWindHeading(newHeading);
+        map.setHeading(newHeading);
+    }
+    
+    return (
+        <div className='flex flex-col absolute z-10 left-2.5 top-2.5'>
+            <p className='text-xs'>Wind Direction:</p>
+            <input className='input w-25' type='number' value={windHeading} onChange={handleWindHeading}/>
+        </div>  
+    );
+}
+
+const TailSlider = ({currentTime, setSliderVal}) => {
+    const [showSlider, setShowSlider] = useState(false);
+    return (
+        <div>
+            <button className='right-2.5 top-2.5 absolute z-10' onClick={e => setShowSlider(!showSlider)}><EllipsisVertical /></button>
+            { showSlider &&
+            <input type='range' className="range absolute z-10 top-15 right-7.5 w-64" step={10000} min={0} max={currentTime * 1000} onChange={ e => setSliderVal(e.target.value)} />
+            }
+        </div>
+    );
+};
+
 const GoogleMap = ({absoluteTime}) => {
     const { state } = useVideo();
     const firstGroup = state.dataGroups[0];
     if (!firstGroup) return null;
+
+    const [tailSliderVal, setTailSliderVal] = useState(0);
 
     const [isOnline, setIsOnline] = useState(navigator.onLine);
     useEffect(() => {
@@ -117,11 +157,15 @@ const GoogleMap = ({absoluteTime}) => {
     return (
         <APIProvider apiKey={import.meta.env.VITE_PUBLIC_GOOGLE_MAPS_API_KEY}>
         <div style={{ height: "100%", width:"100%", position: 'relative'}}>
-            <RecenterButton center={centerData} heading={firstTrailHeading} />
+            <div className='absolute gap-2 flex flex-col'>
+                <WindHeadingInput />
+                <RecenterButton center={centerData} />
+            </div>
+            <TailSlider currentTime={state.currentTime} setSliderVal={setTailSliderVal} />
             {state.dataGroups.map( group => {
                 if (group === null) return;
                 const data = findTelemetryData(group.data.telemetry, absoluteTime);
-                const trailPoints = findTelemetryRange(group.data.telemetry, absoluteTime, 300000);
+                const trailPoints = findTelemetryRange(group.data.telemetry, absoluteTime, tailSliderVal);
                 const path = trailPoints.map(d => ({lat: d.latitude, lng: d.longitude}));
                 if(!data) return;
                 const trailHeading = trailPoints.length >= 2
@@ -130,7 +174,7 @@ const GoogleMap = ({absoluteTime}) => {
                         trailPoints[trailPoints.length - 2].longitude,
                         trailPoints[trailPoints.length - 1].latitude,
                         trailPoints[trailPoints.length - 1].longitude
-                      )
+                    )
                     : data.heading;
                 return (
                 <>
@@ -144,9 +188,8 @@ const GoogleMap = ({absoluteTime}) => {
             onCameraChanged={(e) => setMapHeading(e.detail.heading || 0)}
             defaultHeading={heading}
             mapId={import.meta.env.VITE_PUBLIC_GOOGLE_MAPS_ID}
-            mapTypeControlOptions={false}
-            mapTypeControl={false}
             disableDefaultUI={true}
+            zoomControl={true}
             />
         </div>
         </APIProvider>

@@ -1,3 +1,4 @@
+import { Stethoscope } from "lucide-react";
 import { createContext, useContext, useReducer } from "react";
 
 const initialState = {
@@ -8,6 +9,7 @@ const initialState = {
     isPlaying: false,
     isSeeking: {seeking: false, id: 0},
     isDragging: false,
+    sideBarHeight: 0,
     groupIdVideo1: null,
     groupIdVideo2: null
 };
@@ -177,10 +179,11 @@ function videoReducer(state, action) {
             const { groupId, timeStamp, offsetTimestamp } = action.payload;
             
             const accurateTimeStamp = timeStamp.getTime() - offsetTimestamp * 1000;
+            if (isNaN(accurateTimeStamp)) return state;
             
             const delayedTimeStampsGroups = state.audioGroups.map( group => {
-                if (group.id !== groupId) return group;
-
+                if (group.id !== groupId || group.audios.length === 0) return group;
+                
                 const firstOriginal = group.audios[0].originalTimeStamp.getTime();
                 return {...group, audios: group.audios.map( audio => {
                     const offset = audio.originalTimeStamp.getTime() - firstOriginal;
@@ -195,6 +198,9 @@ function videoReducer(state, action) {
 
         case 'SET_DRAGGING':
             return {...state, isDragging: action.payload};
+        
+        case 'SET_SIDEBAR':
+            return {...state, sideBarHeight: action.payload};
         
         default:
             return state;

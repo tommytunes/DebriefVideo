@@ -1,7 +1,7 @@
-import { useVideo } from "../contexts/VideoContext";
+import { useVideo } from "../../contexts/VideoContext";
 import { useState } from "react";
-import { extractMetaDataGPS } from "../utils/MetaDataGPS";
-import MediaDropZone from "./MediaDropZone";
+import { extractMetaDataGPS } from "../../utils/MetaDataGPS";
+import MediaDropZone from "../Files/MediaDropZone";
     
 const DataSource = () => {
     const { state, dispatch } = useVideo();

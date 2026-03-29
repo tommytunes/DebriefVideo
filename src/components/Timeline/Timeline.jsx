@@ -1,12 +1,12 @@
 import { Timeline } from '@xzdarcy/react-timeline-editor';
-import { TimelineEffects } from '../utils/TimelineEffects';
-import { useVideo } from '../contexts/VideoContext';
-import { FindTimelineStart } from '../utils/FindTimelineStart';
-import { VideoToTimelineData } from '../utils/VideoToTimelineData';
+import { TimelineEffects } from '../../utils/TimelineEffects';
+import { useVideo } from '../../contexts/VideoContext';
+import { FindTimelineStart } from '../../utils/FindTimelineStart';
+import { VideoToTimelineData } from '../../utils/VideoToTimelineData';
 import { useMemo, useState, useEffect, useRef, useCallback } from 'react';
-import '../style/timeline.css';
-import { FindTimelineEnd } from '../utils/FindTimelineEnd';
-import { usePlayback } from '../hooks/usePlayback';
+import '../../style/timeline.css';
+import { FindTimelineEnd } from '../../utils/FindTimelineEnd';
+import { usePlayback } from '../../hooks/usePlayback';
 
 export const TimelineEditor = () => {
 
@@ -102,7 +102,7 @@ export const TimelineEditor = () => {
     }
     
     return (
-        <div className='timeline-editor-example1 flex-1 min-w-0' ref={containerRef}>
+        <div className='timeline-editor-example1 flex-1 min-w-0' ref={containerRef} style={{'--sidebar-height': `${state.sideBarHeight}px`}}>
             <Timeline
             ref={timelineRef}
             editorData={data}

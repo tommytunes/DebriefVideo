@@ -1,7 +1,7 @@
-import MediaDropZone from "./MediaDropZone";
-import { useVideo } from '../contexts/VideoContext';
+import MediaDropZone from "../Files/MediaDropZone";
+import { useVideo } from '../../contexts/VideoContext';
 import { useState } from 'react';
-import { extractMetaDataAudio } from '../utils/MetaDataAudio';
+import { extractMetaDataAudio } from '../../utils/MetaDataAudio';
 
 
 const AudioSource = () => {
@@ -49,6 +49,7 @@ const AudioSource = () => {
     };
 
     const handleDelayedTimeStamp = (groupId, timeStamp, offsetTimestamp) => {
+        if (!timeStamp || !isFinite(timeStamp.getTime())) return;
         dispatch({type: 'TIMESTAMPS_AUDIO', payload: {groupId, timeStamp, offsetTimestamp}});
     }
 
@@ -99,7 +100,11 @@ const AudioSource = () => {
                                     <div key={audio.id} className="list-row">
                                         <div>
                                             <li className="list-col-grow">{audio.file.name}</li>
-                                            <p className="text-xs">{audio.timestamp.toLocaleTimeString()}</p>
+                                            <p className="text-xs">
+                                                {audio.timestamp && isFinite(audio.timestamp.getTime())
+                                                ? audio.timestamp.toLocaleTimeString()
+                                                : ''}
+                                            </p>
                                             <button className="btn btn-xs" onClick={() => toggleTimestampInput(audio.id)}>Custom TimeStamp</button>
                                             {
                                                 customTimeStamp[audio.id] &&

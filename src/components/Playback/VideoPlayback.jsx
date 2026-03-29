@@ -1,11 +1,11 @@
-import { useVideo } from '../contexts/VideoContext';
-import { FindActiveVideo } from '../utils/FindActiveVideo';
-import { FindTimelineStart } from '../utils/FindTimelineStart';
-import { usePlayback } from '../hooks/usePlayback';
+import { useVideo } from '../../contexts/VideoContext';
+import { FindActiveVideo } from '../../utils/FindActiveVideo';
+import { FindTimelineStart } from '../../utils/FindTimelineStart';
+import { usePlayback } from '../../hooks/usePlayback';
 import { useRef, useEffect, useState } from 'react';
-import { useMasterClock } from '../hooks/useMasterClock';
+import { useMasterClock } from '../../hooks/useMasterClock';
 import VideoOverlay from './VideoOverlay';
-import GoogleMap from './GoogleMap';
+import GoogleMap from '../Map/GoogleMap';
 import { Video } from 'lucide-react';
 
 const VideoPlayback = () => {

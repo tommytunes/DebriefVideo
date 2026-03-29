@@ -1,6 +1,6 @@
-import GroupSelection from './GroupSelection';
-import Gear from '../assets/settings.png';
-import { useVideo } from '../contexts/VideoContext';
+import GroupSelection from '../PlayerOptions/GroupSelection';
+import Gear from '../../assets/settings.png';
+import { useVideo } from '../../contexts/VideoContext';
 
 const Settings = () => {
     const { state } = useVideo();

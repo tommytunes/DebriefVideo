@@ -42,7 +42,7 @@ function createWindow() {
     forceZoomReset();
   });
 
-  win.webContents.openDevTools()
+  //win.webContents.openDevTools()
   win.loadFile(path.join(__dirname, '../dist/index.html'))
   createAppMenu()
 }
@@ -51,6 +51,9 @@ function createAppMenu() {
   const template = [
     {
       label: app.name,
+      submenu: [
+        {label: 'Open Dev Tools', click: () => win.webContents.openDevTools()}
+      ]
     },
     {
       label: 'File',

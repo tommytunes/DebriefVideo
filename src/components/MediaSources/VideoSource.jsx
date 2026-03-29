@@ -1,7 +1,7 @@
-import MediaDropZone from "./MediaDropZone";
-import { useVideo } from '../contexts/VideoContext';
+import MediaDropZone from "../Files/MediaDropZone";
+import { useVideo } from '../../contexts/VideoContext';
 import { useMemo, useState } from 'react';
-import { extractMetaDataVideo } from '../utils/MetaData';
+import { extractMetaDataVideo } from '../../utils/MetaData';
 
 
 const VideoSource = () => {

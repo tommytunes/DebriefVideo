@@ -1,6 +1,6 @@
-import { useVideo } from '../contexts/VideoContext';
-import Muted from '../assets/volume-x.png';
-import Sound from '../assets/volume-2.png';
+import { useVideo } from '../../contexts/VideoContext';
+import Muted from '../../assets/volume-x.png';
+import Sound from '../../assets/volume-2.png';
 
 const ListMedia = () => {
     const { state, dispatch } = useVideo();
@@ -14,9 +14,9 @@ const ListMedia = () => {
     }
 
     return (
-    <>
+    <div className='flex flex-col gap-1.5'>
         {state.videoGroups.map(group => (
-            <button key={group.id} className='btn btn-primary btn-sm m-0.5' onClick={() => onClickVideo(group)}>
+            <button key={group.id} className='btn btn-primary btn-xs m-0.5' onClick={() => onClickVideo(group)}>
                 {group.name}
                 {group.muted ? 
                 <img src={Muted}  className='ml-auto'/> :
@@ -24,7 +24,7 @@ const ListMedia = () => {
                 </button>
         )) }
         {state.audioGroups.map(group => (
-            <button key={group.id} className='btn btn-primary btn-sm m-0.5' onClick={() => onClickAudio(group)}>
+            <button key={group.id} className='btn btn-primary btn-xs m-0.5' onClick={() => onClickAudio(group)}>
                 {group.name}
                 {group.muted ? 
                 <img src={Muted} className='ml-auto'/> :
@@ -32,7 +32,7 @@ const ListMedia = () => {
             </button>
         )
         )}
-    </>
+    </div>
     );
 };
 

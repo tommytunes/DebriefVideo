@@ -18,7 +18,7 @@
     }
   .timeline-editor {
     width: 100%;
-    height: clamp(150px, 25vh, 210px);
+    height: max(clamp(100px, 10vh, 200px), var(--sidebar-height));
   
     &-action {
       height: 28px !important;

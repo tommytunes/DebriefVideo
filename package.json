@@ -21,6 +21,7 @@
     "electron:build:all": "vite build && electron-builder --mac --win"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.100.1",
     "@tailwindcss/vite": "^4.1.18",
     "@vis.gl/react-google-maps": "^1.7.1",
     "@xzdarcy/react-timeline-editor": "^1.0.0",

@@ -1,19 +1,22 @@
-import MediaDropZone from "./components/MediaDropZone";
-import VideoPlayback from "./components/VideoPlayback";
-import PlaybackControl  from "./components/PlaybackControl";
-import VideoSource from "./components/VideoSource";
-import NavBar from "./components/NavBar";
-import TimelineEditor from "./components/Timeline";
-import ListMedia from "./components/ListMedia"
-import AudioSource from "./components/AudioSource";
-import AudioPlayback from "./components/AudioPlayback";
+import VideoPlayback from "./components/Playback/VideoPlayback";
+import VideoSource from "./components/MediaSources/VideoSource";
+import NavBar from "./components/NavBar/NavBar";
+import TimelineEditor from "./components/Timeline/Timeline";
+import AudioSource from "./components/MediaSources/AudioSource";
+import AudioPlayback from "./components/Playback/AudioPlayback";
 import {Routes, Route, useLocation} from "react-router-dom";
-import { useEffect } from "react";
-import DataSource from "./components/DataSource";
-import ProjectSaveLoad from "./components/ProjectSaveLoad";
-
+import DataSource from "./components/MediaSources/DataSource";
+import ProjectSaveLoad from "./components/Files/ProjectSaveLoad";
+import TimelineSidebar from "./components/Timeline/TimelineSidebar";
+import { useAuth } from "./auth/AuthProvider";
+import { LoginScreen } from "./auth/LoginScreen";
 
 function App() {
+
+  const { user, loading } = useAuth();
+
+  //if (loading) return <div>Loading...</div>
+  //if (!user) return <LoginScreen />
 
   return (
     <div className="flex flex-col h-screen overflow-hidden">
@@ -27,11 +30,8 @@ function App() {
         <VideoPlayback />
         <AudioPlayback />
       </div>
-       <div className="flex flex-row">
-        <div className="flex flex-col bg-gray-400">
-          <PlaybackControl />
-          <ListMedia />   
-        </div>                                                                                                                                                                                                                                                      
+       <div className="flex flex-row items-start bg-gray-400">
+        <TimelineSidebar />                                                                                                                                                                                                                                                     
         <TimelineEditor />                                                                                                                                    
       </div> 
         </>

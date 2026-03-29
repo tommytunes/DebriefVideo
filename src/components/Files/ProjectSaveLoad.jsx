@@ -1,6 +1,6 @@
-import { projectSerializer } from "../utils/projectSerializer";
-import { projectDeSerializer } from "../utils/ProjectDeSerializer";
-import { useVideo } from "../contexts/VideoContext";
+import { projectSerializer } from "../../utils/projectSerializer";
+import { projectDeSerializer } from "../../utils/ProjectDeSerializer";
+import { useVideo } from "../../contexts/VideoContext";
 import { useEffect, useRef } from 'react';
 
 const ProjectSaveLoad = () => {

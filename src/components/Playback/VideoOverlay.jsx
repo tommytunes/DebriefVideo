@@ -1,7 +1,7 @@
-import { useVideo } from '../contexts/VideoContext';
+import { useVideo } from '../../contexts/VideoContext';
 import { useState } from 'react';
-import TelemetrySelection from './TelemetrySelection';
-import { findTelemetryData } from '../utils/FindTelemetryData';
+import TelemetrySelection from '../PlayerOptions/TelemetrySelection';
+import { findTelemetryData } from '../../utils/FindTelemetryData';
 
 
 const VideoOverlay = ({absoluteTime}) => {

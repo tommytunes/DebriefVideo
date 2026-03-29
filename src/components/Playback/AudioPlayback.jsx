@@ -1,7 +1,7 @@
-import { useVideo } from '../contexts/VideoContext';
-import { FindActiveAudio } from '../utils/FindActiveAudio';
-import { usePlayback } from '../hooks/usePlayback';
-import { FindTimelineStart } from '../utils/FindTimelineStart';
+import { useVideo } from '../../contexts/VideoContext';
+import { FindActiveAudio } from '../../utils/FindActiveAudio';
+import { usePlayback } from '../../hooks/usePlayback';
+import { FindTimelineStart } from '../../utils/FindTimelineStart';
 import { useRef, useEffect } from 'react';
 
 

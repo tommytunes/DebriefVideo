@@ -1,7 +1,7 @@
 import { NavLink } from "react-router-dom";
 import Settings from "./Settings";
-import { useVideo } from '../contexts/VideoContext';
-import { FindTimelineStart } from "../utils/FindTimelineStart";
+import { useVideo } from '../../contexts/VideoContext';
+import { FindTimelineStart } from "../../utils/FindTimelineStart";
 
 export function NavBar() {
     const { state } = useVideo();
@@ -14,7 +14,7 @@ export function NavBar() {
             </div>
             <div className="navbar-end pr-4">
                 <div className="pr-4">
-                    {state.currentTime != 0 && <p>{new Date(state.currentTime * 1000 + timelineStart).toLocaleTimeString()}</p>}
+                    {state.currentTime != 0 && isFinite(timelineStart) && <p>{new Date(state.currentTime * 1000 + timelineStart).toLocaleTimeString()}</p>}
                 </div>
                 <Settings />
             </div>
