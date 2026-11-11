@@ -14,6 +14,7 @@ const initialState = {
     sideBarHeight: 0,
     groupIdVideo1: null,
     groupIdVideo2: null,
+    groupIdVideo3: null,
     windowMsGraph: 30_000,
     graphSelection: {heel: true, speed: true, heading: false, pitch: false},
     map: {tailLength: 120_000, windDirection: 0},
@@ -264,6 +265,9 @@ function videoReducer(state, action) {
         
         case 'SET_VIDEO2':
             return {...state, groupIdVideo2: action.payload};
+
+        case 'SET_VIDEO3':
+            return {...state, groupIdVideo3: action.payload}
 
         case 'TIMESTAMPS_AUDIO': // fix that it just delays by offset and not stick them together 
             const { groupId, timeStamp, offsetTimestamp } = action.payload;
