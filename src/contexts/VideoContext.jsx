@@ -7,6 +7,7 @@ const initialState = {
     videoGroups: [],
     audioGroups: [],
     dataGroups: [],
+    notes: [],
     currentTime: 0,
     isPlaying: false,
     isSeeking: {seeking: false, id: 0},
@@ -356,6 +357,34 @@ function videoReducer(state, action) {
             })
             return {...state, dataGroups: newMissingDataGroups}
         }
+
+        case 'ADD_NOTE': {
+            const time = action.payload; // absolute ms
+            return { ...state, notes: [...state.notes, { id: crypto.randomUUID(), start: time, end: null, text: '' }].sort((a,b) => a.start - b.start) };
+        }
+
+        case 'END_NOTE': {
+            const {time, id} = action.payload;
+            const newNotes = state.notes.map(n => n.id === id ? {...n, end: time}: n)
+            return {...state, notes: newNotes}
+        }
+
+        case 'UPDATE_NOTE': {
+            const {id, text} = action.payload;
+            const newNotes = state.notes.map(n => n.id === id ? {...n, text: text}: n);
+            return {...state, notes: newNotes}
+        }
+
+        case 'DELETE_NOTE': {
+            const id = action.payload;
+            const deleted = state.notes.find(n => n.id === id);
+            if (!deleted) return state;
+            const newNotes = state.notes
+                .filter(n => n.id !== id)
+                .map(n => n.end === deleted.start ? { ...n, end: deleted.end } : n);
+            return {...state, notes: newNotes}
+        }
+
         default:
             return state;
     }

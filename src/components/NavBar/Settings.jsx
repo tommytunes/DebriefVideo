@@ -9,7 +9,7 @@ const Settings = () => {
             <button tabIndex={0}><img src={Gear} /></button>
             <div tabIndex={0} className="dropdown-content z-50 card card-compact p-2 shadow bg-base-100 w-80">
                 <div className='flex flex-row'>
-                    <GroupSelection groups={state.videoGroups} type={['SET_VIDEO1', 'SET_VIDEO2']} label={'Video'}/>
+                    <GroupSelection groups={state.videoGroups} type={['SET_VIDEO1', 'SET_VIDEO2', 'SET_VIDEO3']} label={'Video'}/>
                 </div>                                                    
                                                                                                                
             </div>
