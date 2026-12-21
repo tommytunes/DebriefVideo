@@ -23,7 +23,10 @@ const VideoOverlay = ({absoluteTime}) => {
                 );
             })}
             {state.dataGroups.map((group) => {
-                const [telemetry, setTelemetry] = useState({speed: true, heel: true, heading: true, pitch: true, heartRate: true})
+                // null = field absent from file, so TelemetrySelection hides the option
+                const has = (key) => group.data?.telemetry?.some(d => d[key] != null) ? true : null;
+                const [telemetry, setTelemetry] = useState(() => ({speed: true, heel: true, heading: true, pitch: true,
+                    heartRate: has('heartRate'), load: has('load')}))
                 if (!group.show) return;
                 if (group.type === 'mark' || group.type === 'wind') return;
                 const data = findTelemetryData(group.data.telemetry, absoluteTime);
@@ -39,7 +42,8 @@ const VideoOverlay = ({absoluteTime}) => {
                         {telemetry.heel && <p>Heel: {data.heel != null ? data.heel.toFixed(1): setTelemetry({...telemetry, heel: false})}</p>}
                         {telemetry.heading && <p>Heading: {data.heading != null ? data.heading.toFixed(0): setTelemetry({...telemetry, heading: false})}</p>}
                         {telemetry.pitch && <p>Pitch: {data.pitch != null ? data.pitch.toFixed(1): setTelemetry({...telemetry, pitch: false})}</p>}
-                        {telemetry.heartRate && <p>BPM: {data.heartRate != null ? data.heartRate.toFixed(0): setTelemetry({...telemetry, heartRate: false})}</p>}
+                        {telemetry.heartRate && <p>BPM: {data.heartRate != null ? data.heartRate.toFixed(0) : '--'}</p>}
+                        {telemetry.load &&<p>Load: {data.load != null ? data.load.toFixed(0) : '--'}</p>}
                         </div>
                 )
             })}    

@@ -14,6 +14,7 @@ const TelemetryGraphs = ({absoluteTime}) => {
     const pitchData = dataToGraphData(state.dataGroups, absoluteTimeLocal, WINDOWS_MS, 'pitch');
     const speedData = dataToGraphData(state.dataGroups, absoluteTimeLocal, WINDOWS_MS, 'speed');
     const headingData = dataToGraphData(state.dataGroups, absoluteTimeLocal, WINDOWS_MS, 'heading');
+    const loadData = dataToGraphData(state.dataGroups, absoluteTimeLocal, WINDOWS_MS, 'load');
 
     // recessive axes: no axis/tick lines, small muted labels
     const axisStyle = { tick: { fontSize: 11, fill: '#6b7280' }, axisLine: false, tickLine: false };
@@ -104,7 +105,20 @@ const TelemetryGraphs = ({absoluteTime}) => {
                         <YAxis {...yAxisProps} domain={pitchData.domain} ticks={pitchData.ticks}/>
                         {zeroLine}
                         {lines(pitchData.series)}
-                        {legend(pitchData.series)}
+                        {!state.graphSelection.load && legend(pitchData.series)}
+                    </LineChart>
+                </ResponsiveContainer></div>
+            </div>}
+            {state.graphSelection.load && <div className={panel}>
+                {title('Load', 'kg')}
+                <div className="flex-1 min-h-0"><ResponsiveContainer width="100%" height="100%">
+                    <LineChart data={loadData.rows} margin={chartMargin}>
+                        {grid}
+                        <XAxis {...xAxisProps} />
+                        <YAxis {...yAxisProps} domain={loadData.domain} ticks={loadData.ticks}/>
+                        {zeroLine}
+                        {lines(loadData.series)}
+                        {legend(loadData.series)}
                     </LineChart>
                 </ResponsiveContainer></div>
             </div>}

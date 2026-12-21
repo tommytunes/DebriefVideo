@@ -17,7 +17,7 @@ const initialState = {
     groupIdVideo2: null,
     groupIdVideo3: null,
     windowMsGraph: 30_000,
-    graphSelection: {heel: true, speed: true, heading: false, pitch: false},
+    graphSelection: {heel: true, speed: true, heading: false, pitch: false, load: false},
     map: {tailLength: 120_000, windDirection: 0},
     showDashboard: false,
     trialExpired: false

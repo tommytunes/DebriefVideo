@@ -1,6 +1,6 @@
 import { ROW_SIZES, MS_TO_KNOTS } from "../constants/GpsConstants";
 import FitParser from 'fit-file-parser'
-import { calculateBearing, smoothField } from "./FindTelemetryData";
+import { calculateBearing, smoothTelemetry } from "./FindTelemetryData";
 
 export async function extractMetaDataGPS(file) {
     const ext = file.name.split('.').pop().toLowerCase();
@@ -69,12 +69,22 @@ if (!file._filePath) {
         offset += n;
     }
 
+    // ponytail: load is sample-and-hold from the first sensor seen; key by sensor name if boats run multiple load cells
+    let loadSensor = null;
+    let lastLoad = null;
+
     while (offset < view.byteLength) {
         const key = readU8();
         const size = ROW_SIZES[key];
         if (size === undefined) break;
 
-        if (key === 0x02) {
+        if (key === 0x0F) {
+            skip(8); // timestamp
+            const sensor = readU32(); // S4 short name, compared raw
+            const load = readF4();
+            loadSensor ??= sensor;
+            if (sensor === loadSensor && Number.isFinite(load)) lastLoad = load;
+        } else if (key === 0x02) {
             const timestamp = readU64();
             const latitude = readI4(); // latitude
             const longitude = readI4(); // longitude
@@ -92,12 +102,13 @@ if (!file._filePath) {
                 latitude: latitude / 10**7,
                 longitude: longitude / 10**7,
                 heartRate: null,
+                load: lastLoad,
             })
         } else {
             offset += size;
         }
     }
-    return smoothField(data, 'heel');
+    return smoothTelemetry(data);
 }
 
 async function parseGarminFIT(file) {
@@ -144,6 +155,6 @@ async function parseGarminFIT(file) {
       }
   }
 
-    return data;
+    return smoothTelemetry(data);
 
 }

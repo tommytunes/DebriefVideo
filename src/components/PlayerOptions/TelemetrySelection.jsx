@@ -30,11 +30,16 @@ const TelemetrySelection= ({state, setState}) => {
                 Pitch
             </label>
 
-            <label className='label text-black'>
+            {state.heartRate != null && <label className='label text-black'>
                 <input type="checkbox" checked={state.heartRate} onChange={(e) => handleCheck(e, 'heartRate')} className="checkbox" />
                 Heart Rate
-            </label>
-            
+            </label>}
+
+            {state.load != null && <label className='label text-black'>
+                <input type="checkbox" checked={state.load} onChange={(e) => handleCheck(e, 'load')} className="checkbox" />
+                Load
+            </label>}
+
             
         </div>
     </div>

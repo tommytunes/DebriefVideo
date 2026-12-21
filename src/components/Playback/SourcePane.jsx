@@ -7,11 +7,15 @@ import GraphOptions from '../Graphs/GraphOptions';
 import VideoTimestampVariation from './VideoTimestampVariation';
 import VRPlayback from './VRPlayback';
 import NotesPane from '../Notes/NotesPane';
+import { useState } from 'react';
+import { RotateCw } from 'lucide-react';
 
 // One playback pane: map, telemetry graphs, a video, or black when there's no video.
 const SourcePane = ({ groupId, group, video, offset, isGap, videoRef, visible, absoluteTime, isPlaying }) => {
     const { dispatch } = useVideo();
     const cls = "relative h-full w-full overflow-hidden";
+    const [angle, setAngle] = useState(0);
+    const sideways = angle % 180 !== 0;
     const overlay = (
         <>
             <VideoOverlay absoluteTime={absoluteTime}/>
@@ -46,7 +50,8 @@ const SourcePane = ({ groupId, group, video, offset, isGap, videoRef, visible, a
     );
 
     return (
-        <div key="video" className={`${cls} bg-black`}>
+        // containerType 'size' lets the rotated video size itself in cqw/cqh units of this pane.
+        <div key="video" className={`${cls} bg-black`} style={{ containerType: 'size' }}>
             {group?.is360
                 ? <VRPlayback
                     videoRef={videoRef}
@@ -58,13 +63,30 @@ const SourcePane = ({ groupId, group, video, offset, isGap, videoRef, visible, a
                 : <video
                     ref={videoRef}
                     src={video.url}
-                    className="w-full h-full object-contain"
+                    className="absolute top-1/2 left-1/2 object-contain"
+                    style={{
+                        // Sideways: swap width/height so the turned video fits the pane instead of being cropped.
+                        width: sideways ? '100cqh' : '100%',
+                        height: sideways ? '100cqw' : '100%',
+                        transform: `translate(-50%, -50%) rotate(${angle}deg)`,
+                    }}
                     preload='auto'
                     muted={group.muted}
                     onError={() => dispatch({ type: 'SET_VIDEO_MISSING', payload: { vidGroupId: groupId, vidId: video.id, missingVid: true } })}
                   />}
             {overlay}
-            <VideoTimestampVariation videoId={video.id} groupId={groupId}/>
+            <div className='absolute z-10 top-3 right-10 flex gap-2 items-start'>
+                {!group?.is360 && (
+                    <button
+                        onClick={() => setAngle(a => (a + 90) % 360)}
+                        aria-label='Rotate video'
+                        title='Rotate video'
+                    >
+                        <RotateCw className='text-blue-500'/>
+                    </button>
+                )}
+                <VideoTimestampVariation videoId={video.id} groupId={groupId}/>
+            </div>
         </div>
     );
 };

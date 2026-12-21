@@ -25,7 +25,7 @@ export function calculateBearing(lat1, lng1, lat2, lng2) {
 }
 
 // forward+backward EMA = zero lag; tauMs is the smoothing knob (bigger = smoother). Mutates in place.
-export function smoothField(telemetry, key, tauMs = 2000) {
+export function smoothField(telemetry, key, tauMs = 1000) {
     const pass = (i, step) => {
         let prev = null;
         for (; i >= 0 && i < telemetry.length; i += step) {
@@ -41,4 +41,24 @@ export function smoothField(telemetry, key, tauMs = 2000) {
     pass(0, 1);
     pass(telemetry.length - 1, -1);
     return telemetry;
+}
+
+// angles: unwrap (350→10 becomes 350→370) so the EMA doesn't sweep through 180, then wrap back to 0–360
+export function smoothAngle(telemetry, key, tauMs = 2000) {
+    let prev = null;
+    for (const d of telemetry) {
+        if (d[key] == null) continue;
+        if (prev != null) d[key] = prev + ((d[key] - prev) % 360 + 540) % 360 - 180;
+        prev = d[key];
+    }
+    smoothField(telemetry, key, tauMs);
+    for (const d of telemetry) if (d[key] != null) d[key] = (d[key] % 360 + 360) % 360;
+    return telemetry;
+}
+
+// ponytail: one tau for every field; pass per-field taus if e.g. heart rate wants heavier smoothing
+// lat/lng left raw so the map track stays true
+export function smoothTelemetry(telemetry, tauMs = 2000) {
+    for (const key of ['speed', 'heel', 'pitch', 'heartRate', 'load']) smoothField(telemetry, key, tauMs);
+    return smoothAngle(telemetry, 'heading', tauMs);
 }

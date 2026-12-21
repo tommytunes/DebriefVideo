@@ -1,4 +1,4 @@
-import { smoothField } from "./FindTelemetryData.js";
+import { smoothTelemetry } from "./FindTelemetryData.js";
 
 async function fetchStartEndTime(eventId, division) {
     const url = 
@@ -39,7 +39,7 @@ function jsonToDataGroup(jsonRows) {
     })
 
     map.forEach( (info, sn) => {
-        const telemetry = smoothField(info.map(elem => {
+        const telemetry = smoothTelemetry(info.map(elem => {
             return {
                 timestamp: BigInt(elem.timestamp),
                 speed: elem.speed,
@@ -50,7 +50,7 @@ function jsonToDataGroup(jsonRows) {
                 longitude: elem.lng,
                 heartRate: null,
             };
-        }), 'heel')
+        }))
         dataGroup.push(
             {id: crypto.randomUUID(),
             name: info[0].sailNum,

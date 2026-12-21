@@ -10,6 +10,7 @@ const GraphOptions = () => {
     const handleCheck = (key) => {
         dispatch({type: 'SET_SHOW_GRAPH', payload: key});
     }
+    const hasLoad = state.dataGroups.some(g => g.data?.telemetry?.some(d => d.load != null));
     
     return (
         <div className='flex flex-col items-end'>
@@ -38,7 +39,12 @@ const GraphOptions = () => {
                         <input type="checkbox" checked={state.graphSelection.pitch} onChange={() => handleCheck('pitch')} className="checkbox" />
                         Pitch
                     </label>
-                </div>
+
+                    {hasLoad && <label className='label text-black'>
+                        <input type="checkbox" checked={state.graphSelection.load} onChange={() => handleCheck('load')} className="checkbox" />
+                        Load
+                    </label>}
+                </div> 
                 <div>
                     <input type='number' min={1} value={state.windowMsGraph / 1000} className='input w-20' onChange={e => dispatch({type: 'SET_WINDOW_GRAPH', payload: (e.target.value * 1000)})}/>
                     <p className='text text-xs font-bold'>Seconds of Telemetry</p>

@@ -15,10 +15,10 @@ const VideoTimestampVariation = ({groupId, videoId}) => {
     }
 
     return (
-        <div className="absolute z-10 top-3 right-10 flex flex-col items-end">
+        <div className="relative">
             <button onClick={() => setShowCard(!showCard)}><ArrowRightLeft className="text-blue-500"/></button>
             {showCard && 
-                <div className="card card-md bg-white">
+                <div className="card card-md bg-white absolute right-0 top-full mt-1 w-max">
                     <h1 className='font-bold text p-2'>Offset Current Video</h1>
                     <div className='flex flex-row gap-3 p-2'>
                     {timestampVariations.map( timestampVar => {
