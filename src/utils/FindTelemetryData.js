@@ -10,6 +10,7 @@ export const findTelemetryData = (telemetry, absoluteTime) => {
   };
 
 export function findTelemetryRange(telemetry, absoluteTime, duration) {
+    if (!telemetry?.length) return []; // group added but no file loaded yet
     const end = BigInt(Math.floor(absoluteTime));
     const start = end - BigInt(Math.floor(duration));
     return telemetry.filter(d => d.timestamp >= start && d.timestamp <= end);

@@ -1,24 +1,27 @@
 import { useVideo } from "../../contexts/VideoContext";
 import {useMap} from '@vis.gl/react-google-maps';
 import { windDirection } from "../../utils/windDirection";
-import { findTelemetryRange } from "../../utils/FindTelemetryData";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 
-const WindHeadingInput = ({firstGroupTel, absoluteTime}) => {
+const WindHeadingInput = ({absoluteTime}) => {
     const map = useMap();
 
     const { state, dispatch } = useVideo();
-/*
-  useEffect(() => {
-      if (!map) return;
-      const wind = windDirection(firstGroupTel);
-      if (wind !== null) {
-        dispatch({ type: 'SET_WIND_DIRECTION', payload: Math.round(wind) });
-        map.setHeading(Math.round(wind));
-    }
-  }, [firstGroupTel, map]);
-*/
+    const windTel = state.dataGroups.find(g => g.type === 'wind')?.data?.telemetry;
+    const minute = Math.floor(absoluteTime / 60_000);
+
+    // Average the 10 min of wind data before the playback position, refreshed once per minute of playback.
+    useEffect(() => {
+        if (!map || !windTel?.length) return;
+        const wind = windDirection(windTel, absoluteTime, 10 * 60 * 1000);
+        if (wind === null) return;
+        const heading = Math.round(wind) % 360;
+        dispatch({ type: 'SET_WIND_DIRECTION', payload: heading });
+        map.setHeading(heading);
+        // absoluteTime left out on purpose: it changes every frame, minute is enough
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [windTel, map, minute]);
 
     const handleWindHeading = (e) => {
         if (!map) return;
